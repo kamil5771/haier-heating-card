@@ -78,3 +78,19 @@ test('one routed water circuit and three phase-aligned visible turns',()=>{
  assert.ok(s.indexOf('data-condenser-back')<s.indexOf('data-condenser-body'));
  assert.ok(s.indexOf('data-condenser-body')<s.indexOf('data-condenser-front'));
 });
+test('Haier pump follows haierPump entity and falls back to the power threshold',()=>{
+ const draw=(state,watts)=>{
+  const c=new Card();c.setConfig({pump_threshold_w:70,entities:{electric:'sensor.electric',haierPump:'sensor.pump'}});
+  const states={'sensor.electric':{state:watts}};if(state!==null)states['sensor.pump']={state};
+  c.hass={states};
+  const html=c.shadowRoot.innerHTML,g=html.slice(html.indexOf('translate(791 609)'),html.indexOf('</g></g>',html.indexOf('translate(791 609)'))).slice(0,900);
+  return [g.includes('fill="#f33756"'),g.match(/data-heat-entity="([^"]+)"/)[1]];
+ };
+ assert.deepEqual(draw('WŁ','10'),[true,'sensor.pump']);
+ assert.deepEqual(draw('WYŁ','107'),[false,'sensor.pump']);
+ assert.deepEqual(draw('on','10'),[true,'sensor.pump']);
+ assert.deepEqual(draw('off','107'),[false,'sensor.pump']);
+ assert.deepEqual(draw('unavailable','107'),[true,'sensor.electric']);
+ assert.deepEqual(draw('unknown','33'),[false,'sensor.electric']);
+ assert.deepEqual(draw(null,'107'),[true,'sensor.electric']);
+});

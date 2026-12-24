@@ -1,4 +1,4 @@
-# Haier Heating Card v0.5.17
+# Haier Heating Card v0.5.18
 
 Animowany schemat instalacji grzewczej dla dashboardu Home Assistant. Karta nie wymaga `custom:button-card` i nie zawiera domyślnych identyfikatorów encji.
 
@@ -20,7 +20,8 @@ W edytorze wybierz encje z listy. Istniejące mapowania `entities:` zachowują t
 - `fit_height`: dodatkowy limit szerokości wynikający z wysokości okna, przy zachowaniu proporcji 2:3.
 - `height_reserve`: wysokość pozostawiona poza kartą przy dopasowaniu do ekranu.
 - `missing_entity_mode`: `hide`, `dash` lub `zero`; niedostępna encja nadal może wyświetlać kreskę.
-- `pump_threshold_w`: próg animacji pompy Haier (domyślnie 30 W).
+- `pump_threshold_w`: próg animacji pompy Haier (domyślnie 30 W), używany, gdy `haierPump` nie jest ustawione lub jest niedostępne.
+- `entities.haierPump`: encja ze stanem pompy obiegowej Haier (`on`/`off` lub `WŁ`/`WYŁ`).
 
 ## Testy
 
@@ -47,6 +48,9 @@ W górnym panelu wyświetlane są jako **Pobrano** i **Wytworzono**, z jednostk�
 ## Skraplacz
 
 Owijka wodna jest oddzielona od obiegu czynnika chłodniczego. Jej tylne fragmenty są zasłonięte przez metalowy korpus, a kolor przechodzi od niebieskiego na dole do czerwonego na górze.
+
+## v0.5.18
+- Opcjonalne `haierPump`: stan pompy obiegowej Haier z encji zamiast progu mocy.
 
 ## v0.5.17
 - Równe odstępy trzech odczytów w pasie nagłówka (Pobrano, Wytworzono, COP).

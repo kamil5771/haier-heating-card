@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.5.18
+- Opcjonalne pole `haierPump`: stan pompy obiegowej Haier z encji (`on`/`off` lub `WŁ`/`WYŁ`). Bez encji albo gdy jest niedostępna, decyduje próg `pump_threshold_w`.
+
 ## 0.5.17
 - Removed the duplicate `haier-heating-card-main/` folder; rebuilt `dist/`.
 
